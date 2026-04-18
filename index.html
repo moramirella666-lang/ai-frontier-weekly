@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿 · 资讯</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Georgia','Times New Roman','SimSun',serif;background:#faf8f4;color:#1a1a1a;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.topbar{background:#c0392b;color:#fff;display:flex;align-items:center;justify-content:center;padding:5px 2rem;font-size:11px;letter-spacing:2px;font-family:'Arial',sans-serif;text-transform:uppercase;position:relative}
+.lang-switch{position:absolute;right:1.5rem;display:flex;border:1px solid rgba(255,255,255,.4);border-radius:2px;overflow:hidden}
+.lang-btn{background:transparent;color:rgba(255,255,255,.7);border:none;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:1px;font-family:'Arial',sans-serif;cursor:pointer;transition:all .15s}
+.lang-btn.active{background:#fff;color:#c0392b}
+.masthead{border-bottom:4px solid #1a1a1a;padding:1.2rem 2rem .8rem;text-align:center;background:#faf8f4}
+.masthead-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;font-family:'Arial',sans-serif;font-size:11px;color:#666;border-bottom:1px solid #ccc;padding-bottom:.5rem}
+.masthead-logo{font-size:3.8rem;font-weight:900;letter-spacing:-2px;line-height:1;color:#1a1a1a;text-transform:uppercase;font-family:'Georgia',serif}
+.masthead-logo span{color:#c0392b}
+.masthead-tagline{font-size:11px;letter-spacing:3px;color:#666;text-transform:uppercase;font-family:'Arial',sans-serif;margin-top:.3rem}
+.nav-bar{border-top:2px solid #1a1a1a;border-bottom:3px solid #1a1a1a;display:flex;background:#faf8f4}
+.nav-tab{flex:1;text-align:center;font-family:'Arial',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:10px;cursor:pointer;color:#1a1a1a;border-right:1px solid #ccc;transition:background .15s}
+.nav-tab:last-child{border-right:none}
+.nav-tab:hover{background:#f0ebe3}
+.nav-tab.active{background:#1a1a1a;color:#fff}
+.sub-bar{background:#f0ebe3;border-bottom:2px solid #1a1a1a;padding:.85rem 2rem}
+.sub-bar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.sub-bar-label{font-family:'Georgia',serif;font-size:13.5px;font-weight:700;color:#1a1a1a;white-space:nowrap}
+.sub-bar-label span{color:#c0392b}
+.sub-bar-form{display:flex;gap:8px;flex:1;min-width:240px}
+.sub-input{flex:1;border:1.5px solid #1a1a1a;border-radius:2px;padding:8px 12px;font-size:13px;font-family:'Arial',sans-serif;outline:none;background:#fff;transition:border-color .2s}
+.sub-input:focus{border-color:#c0392b}
+.sub-btn{background:#c0392b;color:#fff;border:none;border-radius:2px;padding:8px 18px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-family:'Arial',sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s}
+.sub-btn:hover{background:#a93226}
+.sub-btn.done{background:#27ae60;cursor:default}
+.sub-tip{font-family:'Arial',sans-serif;font-size:11px;color:#888;white-space:nowrap}
+.sub-toast{display:none;position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-family:'Arial',sans-serif;font-size:13px;font-weight:700;padding:12px 28px;border-radius:2px;z-index:9999;letter-spacing:.5px}
+.sub-toast.show{display:block}
+.page{display:none}.page.active{display:block}
+.builder-header{padding:2rem 2rem 1.2rem;text-align:center;border-bottom:1px solid #ccc}
+.builder-header-label{font-family:'Arial',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c0392b;margin-bottom:.5rem}
+.builder-header-title{font-family:'Georgia',serif;font-size:1.6rem;font-weight:900;color:#1a1a1a;margin-bottom:.4rem}
+.builder-header-sub{font-family:'Georgia',serif;font-size:13px;color:#666;line-height:1.6;max-width:580px;margin:0 auto}
+.builders-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;max-width:900px;margin:0 auto}
+.builder-card{padding:2rem;border-bottom:1px solid #ccc;border-right:1px solid #ccc;transition:background .15s}
+.builder-card:nth-child(even){border-right:none}
+.builder-card:nth-last-child(-n+2){border-bottom:none}
+.builder-card:hover{background:#f5f0e8}
+.builder-avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff;font-family:'Georgia',serif;margin-bottom:1rem;border:3px solid #1a1a1a}
+.builder-name{font-family:'Georgia',serif;font-size:1.1rem;font-weight:900;color:#1a1a1a;margin-bottom:.2rem}
+.builder-role{font-family:'Arial',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#c0392b;margin-bottom:.75rem}
+.builder-bio{font-family:'Georgia',serif;font-size:13px;line-height:1.7;color:#444;margin-bottom:1rem}
+.builder-stat{display:flex;gap:1.5rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid #e0dbd3}
+.bstat-n{font-family:'Georgia',serif;font-size:1.1rem;font-weight:900;color:#c0392b}
+.bstat-l{font-family:'Arial',sans-serif;font-size:10px;letter-spacing:.5px;color:#999;text-transform:uppercase;margin-top:1px}
+.news-container{max-width:1100px;margin:0 auto;padding:1.5rem 2rem;display:grid;grid-template-columns:1fr 260px;gap:2rem}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-bottom:1.5rem;border-bottom:3px double #1a1a1a;margin-bottom:1.5rem}
+.lead-label{font-family:'Arial',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c0392b;margin-bottom:.4rem}
+.lead-title{font-size:1.9rem;font-weight:900;line-height:1.15;margin-bottom:.6rem;color:#1a1a1a;font-family:'Georgia',serif}
+.lead-desc{font-size:13.5px;line-height:1.7;color:#444;font-family:'Georgia',serif;margin-bottom:.8rem}
+.lead-meta{font-family:'Arial',sans-serif;font-size:11px;color:#888;display:flex;gap:12px}
+.lead-source{font-weight:700;color:#c0392b}
+.read-btn{display:inline-block;margin-top:.8rem;font-family:'Arial',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#c0392b;border-bottom:1.5px solid #c0392b;padding-bottom:1px;cursor:pointer}
+.lead-img{background:#e8e0d5;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:5rem;min-height:220px;border-radius:2px}
+.section-divider{display:flex;align-items:center;gap:.5rem;margin:1.5rem 0 1rem;font-family:'Arial',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1a1a1a}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:#1a1a1a}
+.section-divider::before{flex:none;width:24px}
+.articles-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.art{padding:1rem 1rem 1rem 0;border-bottom:1px solid #ccc;cursor:pointer}
+.art:nth-child(even){padding-left:1rem;border-left:1px solid #ccc}
+.art:hover .art-title{color:#c0392b}
+.art-label{font-family:'Arial',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.3rem}
+.art-title{font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:.4rem;color:#1a1a1a;font-family:'Georgia',serif;transition:color .2s}
+.art-desc{font-size:12.5px;line-height:1.6;color:#555;font-family:'Georgia',serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:.5rem}
+.art-meta{font-family:'Arial',sans-serif;font-size:11px;color:#999;display:flex;gap:10px}
+.art-source{font-weight:700;color:#c0392b}
+.sidebar-block{border-top:3px solid #1a1a1a;padding-top:.8rem;margin-bottom:1.5rem}
+.sb-title{font-family:'Arial',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1a1a1a;margin-bottom:.8rem}
+.quote-block{background:#1a1a1a;color:#fff;padding:1.2rem;border-radius:2px;margin-bottom:1.5rem}
+.quote-mark{font-size:2.5rem;line-height:.8;color:#c0392b;font-family:'Georgia',serif;font-weight:900}
+.quote-text{font-family:'Georgia',serif;font-size:13px;line-height:1.6;margin:.4rem 0 .6rem;font-style:italic}
+.quote-attr{font-family:'Arial',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#aaa}
+.sb-builders{display:flex;flex-direction:column;gap:.6rem}
+.sb-builder{display:flex;align-items:center;gap:10px;cursor:pointer;padding:.4rem 0;border-bottom:1px solid #f0ebe3}
+.sb-builder:last-child{border-bottom:none}
+.sb-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;color:#fff;font-family:'Georgia',serif;flex-shrink:0}
+.sb-name{font-family:'Georgia',serif;font-size:13px;font-weight:700;color:#1a1a1a}
+.sb-role-sm{font-family:'Arial',sans-serif;font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.3px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:#faf8f4;max-width:700px;width:100%;max-height:88vh;overflow-y:auto;border:2px solid #1a1a1a}
+.modal-head{background:#1a1a1a;color:#fff;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.modal-logo{font-family:'Georgia',serif;font-weight:900;font-size:1rem}
+.modal-logo span{color:#c0392b}
+.modal-x{background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+.modal-body{padding:1.5rem}
+.modal-label{font-family:'Arial',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c0392b;margin-bottom:.5rem}
+.modal-title{font-family:'Georgia',serif;font-size:1.5rem;font-weight:900;line-height:1.25;margin-bottom:.5rem;color:#1a1a1a}
+.modal-meta{font-family:'Arial',sans-serif;font-size:11px;color:#999;margin-bottom:1rem;padding-bottom:1rem;border-bottom:2px solid #1a1a1a;display:flex;gap:12px}
+.modal-meta b{color:#c0392b}
+.modal-content{font-family:'Georgia',serif;font-size:14px;line-height:1.85;color:#333}
+.modal-content h3{font-size:13px;font-weight:700;margin:1.25rem 0 .4rem;color:#1a1a1a;font-family:'Arial',sans-serif;text-transform:uppercase;letter-spacing:.5px;border-left:3px solid #c0392b;padding-left:.5rem}
+.modal-content p{margin-bottom:.9rem}
+.modal-content ul{padding-left:1.2rem;margin-bottom:.9rem}
+.modal-content li{margin-bottom:.35rem}
+.read-more-btn{display:inline-block;background:#c0392b;color:#fff;font-family:'Arial',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 20px;text-decoration:none;border-radius:2px;margin-top:1.5rem}
+@media(max-width:760px){
+  .news-container{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .lead{grid-template-columns:1fr}
+  .masthead-logo{font-size:2.5rem}
+  .articles-grid{grid-template-columns:1fr}
+  .art:nth-child(even){padding-left:0;border-left:none}
+  .builders-grid{grid-template-columns:1fr}
+  .builder-card:nth-child(even){border-right:1px solid #ccc}
+  .builder-card:nth-last-child(-n+2){border-bottom:1px solid #ccc}
+  .builder-card:last-child{border-bottom:none}
+  .sub-tip{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span id="topbar-text"></span>
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('zh',this)">中文</button>
+    <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+  </div>
+</div>
+<div class="masthead">
+  <div class="masthead-top"><span id="masthead-date"></span><span id="masthead-sub"></span></div>
+  <div class="masthead-logo">AI<span id="logo-mid"></span></div>
+  <div class="masthead-tagline" id="masthead-tagline"></div>
+</div>
+<div class="nav-bar">
+  <div class="nav-tab active" id="tab-builder" onclick="showPage('builder',this)">Builder</div>
+  <div class="nav-tab" id="tab-news" onclick="showPage('news',this)"></div>
+</div>
+<div class="sub-bar">
+  <div class="sub-bar-inner">
+    <div class="sub-bar-label" id="sub-label"></div>
+    <div class="sub-bar-form">
+      <input class="sub-input" id="subEmail" type="email" />
+      <button class="sub-btn" id="subBtn" onclick="handleSubscribe()"></button>
+    </div>
+    <div class="sub-tip" id="sub-tip"></div>
+  </div>
+</div>
+<div class="sub-toast" id="subToast"></div>
+<div style="display:none" class="sender-form-field" data-sender-form-id="eZ6KW8"></div>
+
+<div class="page active" id="page-builder">
+  <div class="builder-header">
+    <div class="builder-header-label" id="bh-label"></div>
+    <div class="builder-header-title" id="bh-title"></div>
+    <div class="builder-header-sub" id="bh-sub"></div>
+  </div>
+  <div class="builders-grid" id="buildersGrid"></div>
+</div>
+<div class="page" id="page-news">
+  <div class="news-container">
+    <div>
+      <div class="lead" id="leadStory"></div>
+      <div class="section-divider" id="more-divider"></div>
+      <div class="articles-grid" id="articleGrid"></div>
+    </div>
+    <div class="sidebar">
+      <div class="quote-block">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">AI has to be democratized; power cannot be too concentrated. Control of the future belongs to all people.</div>
+        <div class="quote-attr">— Sam Altman, blog.samaltman.com</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sb-title" id="sb-builder-title"></div>
+        <div class="sb-builders" id="sbBuilders"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-logo">AI<span>前沿</span>周报</span><button class="modal-x" onclick="closeModal()">×</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+var lang = 'zh';
+var copy = {
+  zh:{topbar:'AI 前沿周报 · 追踪全球最顶尖 AI Builder 的一手声音',date:'2026年4月18日 · 星期六',sub:'免费阅读 · 每日更新',logoMid:'前沿周报',tagline:'直达全球顶尖 AI Builder 的一手声音',tabNews:'讯息',subLabel:'订阅 <span>AI 前沿周报</span>，每日资讯直达邮箱',subPlaceholder:'输入你的邮箱地址',subBtn:'立即订阅',subTip:'免费 · 随时退订',subToastOk:'✓ 订阅成功！感谢关注 AI 前沿周报',subDone:'已订阅 ✓',bhLabel:'本站信源',bhTitle:'我们追踪谁？',bhSub:'本站所有资讯均来自以下 AI 领域顶尖 Builder 亲自发布的博客、演讲、专访与公开文章，拒绝二手转述。',moreDivider:'更多讯息',sbBuilder:'信源 Builder',readBtn:'阅读全文 →',cats:{opinion:'大佬原声',product:'产品发布',industry:'行业动态'}},
+  en:{topbar:'AI Frontier Weekly · First-hand voices from the world\'s top AI builders',date:'Saturday, April 18, 2026',sub:'Free to read · Updated daily',logoMid:' FRONTIER WEEKLY',tagline:'First-hand voices from the world\'s top AI builders',tabNews:'News',subLabel:'Subscribe to <span>AI Frontier Weekly</span> — daily updates to your inbox',subPlaceholder:'Enter your email address',subBtn:'Subscribe',subTip:'Free · Unsubscribe anytime',subToastOk:'✓ Subscribed! Welcome to AI Frontier Weekly',subDone:'Subscribed ✓',bhLabel:'OUR SOURCES',bhTitle:'Who do we track?',bhSub:'All content on this site comes directly from blogs, speeches, interviews and public writings by the world\'s leading AI builders — no second-hand reporting.',moreDivider:'More Stories',sbBuilder:'Source Builders',readBtn:'Read full story →',cats:{opinion:'Opinion',product:'Product',industry:'Industry'}}
+};
+
+var builders=[
+  {initials:'SA',color:'#c0392b',name:'Sam Altman',role:{zh:'CEO · OpenAI',en:'CEO · OpenAI'},bio:{zh:'OpenAI 联合创始人兼 CEO，推动 ChatGPT、GPT 系列模型走向大众，倡导 AI 民主化与权力分散。在个人博客持续分享对 AI 未来的深度思考，是当前 AI 时代最具影响力的公众声音之一。',en:'Co-founder and CEO of OpenAI, the creator of ChatGPT. A vocal advocate for AI democratization and the prevention of power concentration. Regularly shares deep thinking on the future of AI on his personal blog.'},stats:[{n:'2013',l:{zh:'博客开设',en:'Blog founded'}},{n:'1.5B+',l:{zh:'ChatGPT 用户',en:'ChatGPT users'}},{n:'$850B',l:{zh:'OpenAI 估值',en:'OpenAI valuation'}}]},
+  {initials:'DA',color:'#1a1a1a',name:'Dario Amodei',role:{zh:'CEO · Anthropic',en:'CEO · Anthropic'},bio:{zh:'Anthropic 联合创始人兼 CEO，前 OpenAI 研究副总裁。AI 安全领域最具影响力的声音之一，著有《爱的机器》与《技术的青春期》等深度长文。',en:'Co-founder and CEO of Anthropic, former VP of Research at OpenAI. One of the most influential voices on AI safety, known for landmark essays including "Machines of Loving Grace" and "The Adolescence of Technology".'},stats:[{n:'2021',l:{zh:'创立 Anthropic',en:'Founded Anthropic'}},{n:'20K',l:{zh:'最长单篇字数',en:'Longest essay'}},{n:'$60B',l:{zh:'公司估值',en:'Valuation'}}]},
+  {initials:'YL',color:'#8B1A1A',name:'Yann LeCun',role:{zh:'首席 AI 科学家 · Meta / AMI Labs',en:'Chief AI Scientist · Meta / AMI Labs'},bio:{zh:'图灵奖得主、深度学习三巨头之一。现任 Meta 首席 AI 科学家，同时创立 AMI Labs 押注世界模型路线。以直言批评 LLM 局限性著称，是当前 AI 路线之争中最鲜明的异见声音。',en:'Turing Award laureate and one of the three "godfathers of deep learning". Chief AI Scientist at Meta and founder of AMI Labs. The most outspoken dissenting voice in today\'s AI trajectory debate.'},stats:[{n:'$1B+',l:{zh:'AMI Labs 融资',en:'AMI Labs raised'}},{n:'Turing',l:{zh:'2018年获奖',en:'Prize 2018'}},{n:'25K',l:{zh:'X 帖子数',en:'X posts'}}]},
+  {initials:'DH',color:'#2d3a8c',name:'Demis Hassabis',role:{zh:'CEO · Google DeepMind',en:'CEO · Google DeepMind'},bio:{zh:'Google DeepMind 联合创始人兼 CEO，诺贝尔化学奖得主（AlphaFold）。致力于用 AI 加速科学发现，坚持 AI 领导力应在全球分散。',en:'Co-founder and CEO of Google DeepMind, Nobel Prize winner in Chemistry for AlphaFold. Dedicated to using AI to accelerate scientific discovery and insists AI leadership must be globally distributed.'},stats:[{n:'Nobel',l:{zh:'2024年',en:'2024'}},{n:'5 yrs',l:{zh:'AGI 预测',en:'AGI estimate'}},{n:'London',l:{zh:'总部坚守地',en:'HQ'}}]}
+];
+
+function makeNews(){
+  var sa_zh='<p><strong>以下为 Sam Altman 亲笔博文全文中译，原文发布于 blog.samaltman.com，2026年4月11日。</strong></p><p>这里是一张我家人的照片。我爱他们胜过一切。</p><p>图像是有力量的，我希望如此。我们平时尽量保持私密，但这一次，我分享这张照片，希望它能劝阻下一个人——无论他们怎么看我——不要再向我们家扔燃烧弹。第一个人昨晚凌晨3点45分这么做了。幸好弹体弹飞了，没有人受伤。</p><p>文字也是有力量的。几天前有一篇关于我的煽动性文章。现在我在深夜醒着，怒火中烧，心想自己低估了文字和叙事的力量。这似乎是一个合适的时机，来说清楚几件事。</p><h3>第一，我相信什么</h3><p>· 为所有人追求繁荣、赋能每一个人、推动科学与技术进步，对我来说是道德义务。</p><p>· AI 将是人类有史以来见过的最强大的工具。世界需要大量的 AI，我们必须想办法实现这一点。</p><p>· 事情不会全部顺利。对 AI 的恐惧和焦虑是有道理的；我们必须把安全做对。</p><p>· AI 必须民主化；权力不能过于集中。我不认为由少数几个 AI 实验室来做出关于我们未来走向的最重大决策是正确的。</p><p>· 适应能力至关重要。我们的一些信念会是正确的，一些会是错误的。</p><h3>第二，一些个人反思</h3><p>我不为自己的回避冲突感到骄傲，这给我和 OpenAI 都带来了极大的痛苦。我不为自己在与前董事会的冲突中处理失当感到骄傲。我为伤害过的人深感抱歉。但总体而言，我为我们正在实现使命感到无比骄傲。很多公司说他们要改变世界；我们真的做到了。</p><h3>第三，关于这个行业的一些想法</h3><p>"一旦你看清了 AGI，就再也无法视而不见。"它有一种真实的"权力之戒"效应。唯一解决方案是朝着向所有人广泛分享技术的方向努力。民主进程保持比企业更强大的力量，这一点至关重要。在我们进行这场辩论的同时，我们应该降低言辞和行动的烈度，努力减少爆炸事件——无论是字面意义上的，还是比喻意义上的。</p><p><em>一手来源：blog.samaltman.com — Sam Altman 本人撰写，2026年4月11日</em></p>';
+  var sa_en='<p><strong>Full text of Sam Altman\'s personal blog post, published on blog.samaltman.com, April 11, 2026.</strong></p><p>Here is a photo of my family. I love them more than anything.</p><p>Images have power, I hope. Normally we try to be pretty private, but in this case I am sharing a photo in the hopes that it might dissuade the next person from throwing a Molotov cocktail at our house. The first person did it last night, at 3:45 am. Thankfully it bounced off the house and no one got hurt.</p><p>Words have power too. There was an incendiary article about me a few days ago. Now I am awake in the middle of the night and pissed, and thinking that I have underestimated the power of words and narratives.</p><h3>First, what I believe</h3><p>· Working towards prosperity for everyone, empowering all people, and advancing science and technology are moral obligations for me.</p><p>· AI will be the most powerful tool for expanding human capability and potential that anyone has ever seen. The world deserves huge amounts of AI and we must figure out how to make it happen.</p><p>· It will not all go well. The fear and anxiety about AI is justified. We have to get safety right.</p><p>· AI has to be democratized; power cannot be too concentrated. I do not think it is right that a few AI labs would make the most consequential decisions about the shape of our future.</p><p>· Adaptability is critical. Some of our beliefs will be right and some will be wrong.</p><h3>Second, some personal reflections</h3><p>I am not proud of being conflict-averse, which has caused great pain for me and OpenAI. I am not proud of handling myself badly in a conflict with our previous board. I am sorry to people I\'ve hurt. Mostly though, I am extremely proud that we are delivering on our mission. A lot of companies say they are going to change the world; we actually did.</p><h3>Third, some thoughts about the industry</h3><p>"Once you see AGI you can\'t unsee it." It has a real "ring of power" dynamic. The only solution is to orient towards sharing the technology with people broadly. It is important that the democratic process remains more powerful than companies. While we have that debate, we should de-escalate the rhetoric and tactics and try to have fewer explosions in fewer homes, figuratively and literally.</p><p><em>Source: blog.samaltman.com — Written by Sam Altman, April 11, 2026</em></p>';
+
+  var da1_zh='<p><strong>Dario Amodei 亲笔长文《技术的青春期》核心段落全文中译。全文约2万字。</strong></p><p>卡尔·萨根小说改编电影《接触》中有一幕，主角天文学家被问到："如果你能问外星人一个问题，你会问什么？"她的回答是："我会问他们，你们是怎么在没有毁灭自己的情况下度过这段技术青春期的？"我相信我们正在进入一段蜕变期，既动荡又不可避免，它将考验我们作为一个物种的本质。人类即将被赋予几乎难以想象的力量，而我们的社会、政治和技术体系是否具备驾驭这种力量的成熟度，目前还远不清楚。</p><h3>三个讨论风险的原则</h3><p><strong>避免末日主义。</strong>截至2025-2026年，AI 机遇而非 AI 风险正在驱动许多政治决策。我们在2026年比在2023年更接近真实的危险。我们需要以务实、基于事实的方式认真讨论和应对这些风险。</p><p><strong>承认不确定性。</strong>没有人能以完全的信心预测未来——但我们必须尽力规划。</p><p><strong>尽可能精准地干预。</strong>解决 AI 的风险将需要公司采取的自愿行动与政府约束相结合。</p><h3>AI 进步的速度</h3><p>三年前，AI 还在为小学算术题苦苦挣扎。如果指数增长继续，那么距离 AI 在几乎所有方面都超越人类，不可能超过几年了。因为 AI 现在正在撰写 Anthropic 的大量代码，这个反馈回路可能距离当前这代 AI 自主构建下一代 AI 只有1-2年之遥。</p><h3>五类风险</h3><p>假设大约在2027年，一个字面意义上的"天才之国"出现。如果你是国家安全顾问，你会担心：1）自主风险；2）用于破坏的滥用；3）用于夺权的滥用；4）经济混乱；5）间接影响。人类需要觉醒，这篇文章是一次尝试——也许是徒劳的，但值得一试——试图唤醒人们。</p><a class="read-more-btn" href="https://www.darioamodei.com/essay/the-adolescence-of-technology" target="_blank" rel="noopener">→ 阅读完整原文（约2万字）</a>';
+  var da1_en='<p><strong>Key passages from Dario Amodei\'s essay "The Adolescence of Technology." Full essay ~20,000 words.</strong></p><p>There is a scene in the movie Contact where the main character asks: "How did you survive this technological adolescence without destroying yourself?" I believe we are entering a rite of passage, both turbulent and inevitable, which will test who we are as a species. Humanity is about to be handed almost unimaginable power, and it is deeply unclear whether our social, political, and technological systems possess the maturity to wield it.</p><h3>Three principles for discussing risk</h3><p><strong>Avoid doomerism.</strong> As of 2025-2026, AI opportunity, not AI risk, is driving many political decisions. We are considerably closer to real danger in 2026 than we were in 2023. We need to discuss and address risks in a realistic, pragmatic manner.</p><p><strong>Acknowledge uncertainty.</strong> No one can predict the future — but we have to plan anyway.</p><p><strong>Intervene as surgically as possible.</strong> Addressing the risks of AI will require a mix of voluntary actions by companies and actions taken by governments.</p><h3>The pace of progress</h3><p>Three years ago, AI struggled with elementary school arithmetic. If the exponential continues, it cannot possibly be more than a few years before AI is better than humans at essentially everything. This feedback loop may be only 1-2 years away from a point where AI autonomously builds the next generation.</p><h3>Five categories of risk</h3><p>Suppose a "country of geniuses" materializes in ~2027. A national security advisor would worry about: 1) Autonomy risks; 2) Misuse for destruction; 3) Misuse for seizing power; 4) Economic disruption; 5) Indirect effects. Humanity needs to wake up — this essay is an attempt to jolt people awake.</p><a class="read-more-btn" href="https://www.darioamodei.com/essay/the-adolescence-of-technology" target="_blank" rel="noopener">→ Read full essay (~20,000 words)</a>';
+
+  var da2_zh='<p><strong>Dario Amodei 亲笔长文《爱的机器》核心段落全文中译。全文约1.5万字。</strong></p><p>我经常思考和谈论强大 AI 的风险。因此，人们有时认为我是悲观主义者。我完全不这么认为。<strong>我认为大多数人严重低估了 AI 潜在的上行空间</strong>，就像我认为大多数人低估了风险可能有多糟糕一样。</p><h3>生物学与身体健康</h3><p>在强大 AI 出现后的5-10年内：大多数传染病要么被消灭，要么得到有效控制；几种主要癌症被治愈；基因疾病治疗的通用方法得到开发；通过对衰老的理解，人类健康寿命延长数十年甚至一个世纪。</p><h3>神经科学与心理健康</h3><p>目前，心理健康治疗的状态非常令人沮丧。大多数条件无法治愈，最多只能被管理。强大 AI 可以加速这一领域的进步，因为心理健康的发现和治疗有如此多的"低悬果实"。</p><h3>经济发展与消除贫困</h3><p>也许强大 AI 最深刻的影响将是对全球经济发展的影响。今天，约有十亿人生活在极端贫困中。如果强大 AI 能够提高科学发现的速度，这些好处将流向全球，包括历史上处于不利地位的地区。</p><a class="read-more-btn" href="https://www.darioamodei.com/essay/machines-of-loving-grace" target="_blank" rel="noopener">→ 阅读完整原文（约1.5万字）</a>';
+  var da2_en='<p><strong>Key passages from Dario Amodei\'s essay "Machines of Loving Grace." Full essay ~15,000 words.</strong></p><p>I think and talk a lot about the risks of powerful AI. Because of this, people sometimes draw the conclusion that I\'m a pessimist or "doomer." I don\'t think that at all. <strong>I think that most people are underestimating just how radical the upside of AI could be.</strong></p><h3>Biology and physical health</h3><p>In the 5-10 years after powerful AI arrives: most infectious diseases eradicated or controlled; several major cancers cured; general methods for treating genetic diseases developed; decades or even a century of healthy life extension through understanding of aging.</p><h3>Neuroscience and mental health</h3><p>The state of mental health treatment is, frankly, grim. Most conditions cannot be cured and can at best be managed. Powerful AI could accelerate progress here even more than in other areas because there is so much "low-hanging fruit."</p><h3>Economic development and poverty</h3><p>Perhaps the most profound impact of powerful AI will be on global economic development. Today, roughly a billion people live in extreme poverty. If powerful AI can increase the rate of scientific discovery, these benefits will flow to the entire world.</p><a class="read-more-btn" href="https://www.darioamodei.com/essay/machines-of-loving-grace" target="_blank" rel="noopener">→ Read full essay (~15,000 words)</a>';
+
+  var yl_zh='<p><strong>Yann LeCun 在布朗大学 Lemley 家族领导力讲座演讲全文实录中译，2026年4月1日。</strong></p><p>「AI 很烂，」LeCun 对 Pembroke Hall 里站满的观众说道。「我们拥有能够操纵语言的系统，它们让我们误以为它们很聪明，因为它们会操纵语言。但实际上，面对物理世界，它们完全无能为力。」</p><p>「结果是，现在 AI 领域里所有人都在谈论智能体系统——能够在世界中产生行动的系统——而当前几乎没有任何系统能够预测其行动的结果。如果你无法预测行动的后果，这是一种非常糟糕的产生行动的方式……事实上，这可能是危险的。」</p><p>「世界模型是一个预测系统，给定世界的当前状态以及你想象中要采取的一个行动，你可以预测由这个行动产生的世界的下一个状态。如果你有这样一个世界模型，你就可以用它来进行规划。」</p><p>「这里有另一个有争议的声明：这个行业里有数千亿美元的投资，基本上押注在大语言模型将达到人类级智能这一事实上。这完全是无稽之谈。」</p><p>「充其量，我们可能在五年内相信我们正在走向人类智能的正确道路——但还没有达到人类智能。但这需要一段时间，而且几乎肯定比我们想象的要难得多，因为在过去70年的 AI 历史中，它总是比我们想象的要难得多。」</p><p><em>原文来源：Brown University 官方新闻，2026年4月1日</em></p>';
+  var yl_en='<p><strong>Full transcript of Yann LeCun\'s lecture at Brown University\'s Lemley Family Leadership Lecture Series, April 1, 2026.</strong></p><p>"AI sucks," LeCun told a standing-room-only crowd in Pembroke Hall. "We have systems that can manipulate language, and they fool us into thinking they are smart because they manipulate language. But in fact, they are completely helpless when it comes to the physical world."</p><p>"The result is that everybody these days in AI is talking about agentic systems — and almost none of those systems at the moment are capable of predicting the outcome of their actions. It\'s a very bad way to produce an action if you\'re not able to predict the consequences. In fact, it might be dangerous."</p><p>"A world model is a predictive system that, given the current state of the world and given an action that you imagine taking, you can predict the next state of the world. If you have such a world model, you can use that for planning."</p><p>"Here\'s another controversial statement: There\'s literally hundreds of billions invested in an industry that basically is counting on the fact that LLMs are going to reach human-level intelligence. It\'s complete BS."</p><p>"At the very best, we might be convinced that we\'re on a good path towards human intelligence — but not yet at human intelligence — within five years. But it\'s going to take a while, and it\'s almost certainly much harder than we think."</p><p><em>Source: Brown University News, April 1, 2026</em></p>';
+
+  var dh_zh='<p><strong>Demis Hassabis 署名文章《AlphaGo 十周年》全文中译，发表于 deepmind.google，2026年3月12日。</strong></p><p>十年前，我们的 AI 系统 AlphaGo 成为了第一个在围棋中击败世界冠军的程序——这一里程碑比许多专家预期提前了整整十年。凭借著名的第37手，AlphaGo 展示了 AI 的潜力，并预示着我们已经掌握了开始攻克现实世界科学问题的技术。今天，这一突破持续影响着我们构建通往 AGI 路径上的系统所开展的工作。</p><p>第37手至今仍令人难忘。在与李世石的第二场比赛中，AlphaGo 走出了一步被人类专家评为"错误"的棋。但事后证明，这是一步绝妙之棋，改变了整盘棋的走势。那一刻，看台上经验丰富的围棋手们沉默了。他们意识到，他们正在目睹一种不同类型的智能。</p><p>但或许我们最重要的后续工作是将这些技术应用于真正的科学问题。AlphaFold 解决了一个困扰生物学界50年的大挑战——预测蛋白质的三维结构。过去可能需要数年的实验室工作，现在几分钟内就能完成，准确度达到实验水平。</p><p>AlphaFold 已被超过200万名研究人员用于推进关键工作，从酶设计到药物发现。我希望我们回望时，能将 AlphaFold 视为 AI 加速科学发现这一非凡潜力的第一个证明。真正的工作才刚刚开始。</p><p><em>原文：Demis Hassabis 署名，发表于 deepmind.google，2026年3月12日</em></p>';
+  var dh_en='<p><strong>Full text of Demis Hassabis\'s signed article "AlphaGo at 10," published on deepmind.google, March 12, 2026.</strong></p><p>Ten years ago, our AI system AlphaGo became the first program to defeat a world champion at the complex game of Go — a milestone a decade before many experts thought possible. With a single creative play, the famous \'Move 37,\' AlphaGo demonstrated the potential of AI and signaled that we now had the techniques to begin tackling real-world scientific problems. Today, this breakthrough continues to inform our work building systems on the path to AGI.</p><p>Move 37 remains iconic. In the second game against Lee Sedol, AlphaGo made a move that human experts called a mistake. But it turned out to be a brilliant play that changed the course of the game. The seasoned Go players in the room fell silent. They realised they were watching a different kind of intelligence.</p><p>But perhaps our most important subsequent work has been applying these techniques to real scientific problems. AlphaFold solved a grand challenge that had stumped biology for 50 years — predicting the 3D structure of proteins. Predictions that might have taken years of laboratory work can now be made in minutes, at experimental accuracy.</p><p>AlphaFold has already been used by more than two million researchers to advance critical work, from enzyme design to drug discovery. I hope we\'ll look back on AlphaFold as the first proof point of AI\'s incredible potential to accelerate scientific discovery. The real work is just beginning.</p><p><em>Source: Signed article by Demis Hassabis, deepmind.google, March 12, 2026</em></p>';
+
+  var sa2_zh='<p><strong>Sam Altman 在旧金山 The Midway 活动现场的亲口发言实录，2026年4月17日。</strong></p><p>「世界正在逼近非常强大的 AI，这正在带来许多美好的事物，」Altman 对台下满场观众说道。「我们也正在走向一个世界，在那里将会有越来越多由 AI 生成的内容……」</p><p>在这场活动中，Altman 支持的数字身份项目 World 宣布了 World ID 系统的重大升级，正式定位为"full-stack proof of human"（全栈人类证明）基础设施，旨在在 AI 时代区分真实人类与 AI 智能体。新宣布的合作伙伴包括：Tinder、Zoom、DocuSign。</p><p><em>一手来源：Sam Altman 在旧金山 The Midway 活动现场的亲口发言，2026年4月17日</em></p>';
+  var sa2_en='<p><strong>Sam Altman\'s live remarks at the World launch event at The Midway, San Francisco, April 17, 2026.</strong></p><p>"The world is getting close to very powerful AI, and this is doing a lot of wonderful things," Altman told a packed crowd at The Midway. "We are also heading to a world now where there\'s going to be more stuff generated…"</p><p>At the event, World announced a major upgrade to World ID, positioning it as "full-stack proof of human" infrastructure designed to distinguish real humans from AI agents. New partnerships include Tinder, Zoom, and DocuSign.</p><p><em>Primary source: Sam Altman speaking in person at The Midway, San Francisco, April 17, 2026.</em></p>';
+
+  var dh2_zh='<p><strong>Demis Hassabis 获得 2024 年诺贝尔化学奖后亲自发表的完整声明原文中译。</strong></p><p>「获得诺贝尔奖是我一生的荣耀。感谢瑞典皇家科学院、John Jumper 和 AlphaFold 团队、更广泛的 DeepMind 和谷歌团队，以及所有让这一时刻成为可能的过去和现在的同事。」</p><p>「我将职业生涯奉献于推进 AI 的发展，因为它拥有无与伦比的潜力来改善数十亿人的生活。」</p><p>「AlphaFold 已被超过200万名研究人员用于推进关键工作，从酶设计到药物发现。我希望我们回望时，能将 AlphaFold 视为 AI 加速科学发现这一非凡潜力的第一个证明。」</p><p><em>一手来源：Demis Hassabis 亲自发表的诺贝尔奖获奖声明，2024年10月</em></p>';
+  var dh2_en='<p><strong>Full text of Demis Hassabis\'s personal statement upon receiving the 2024 Nobel Prize in Chemistry.</strong></p><p>"Receiving the Nobel Prize is the honour of a lifetime. Thank you to the Royal Swedish Academy of Sciences, to John Jumper and the AlphaFold team, the wider DeepMind and Google teams, and to all my colleagues past and present that made this moment possible."</p><p>"I\'ve dedicated my career to advancing AI because of its unparalleled potential to improve the lives of billions of people."</p><p>"AlphaFold has already been used by more than two million researchers to advance critical work, from enzyme design to drug discovery. I hope we\'ll look back on AlphaFold as the first proof point of AI\'s incredible potential to accelerate scientific discovery."</p><p><em>Primary source: Nobel Prize acceptance statement by Demis Hassabis, October 2024</em></p>';
+
+  var yl2_zh='<p><strong>Yann LeCun 在布朗大学演讲问答环节的亲口发言实录中译，Brown Daily Herald 现场记录，2026年4月1日。</strong></p><p>「机器最终肯定会在人类具有智能的所有领域超越人类，」LeCun 说道。「尽管这需要一段时间，而且几乎肯定比我们想象的要难得多，因为在过去70年的 AI 历史中，它总是比我们想象的要难得多。」</p><p>「与其在大量文本上训练系统，世界模型将需要处理来自不同输入源的各种嘈杂数据的能力——这些是大语言模型开发者倾向于忽视的。」</p><p>「充其量，我们可能在五年内相信我们正在走向人类智能的正确道路——但还没有达到人类智能。」</p><p><em>原文来源：Brown Daily Herald，2026年4月1日</em></p>';
+  var yl2_en='<p><strong>Full transcript of Yann LeCun\'s Q&A remarks at Brown University, recorded by the Brown Daily Herald, April 1, 2026.</strong></p><p>"There is no question that machines will eventually surpass humans in all domains where humans are intelligent," LeCun said. "Though this will take a while and is almost certainly much harder than we think, because in the past 70 years of AI, it\'s always been much harder than we thought."</p><p>"Rather than training systems on mountains of text, world models will require the ability to process different kinds of noisy data from different kinds of inputs — sources that LLM developers tend to ignore."</p><p>"At the very best, we might be convinced that we\'re on a good path towards human intelligence — but not yet at human intelligence — within five years."</p><p><em>Source: Brown Daily Herald, April 1, 2026</em></p>';
+
+  return[
+    {id:1,cat:'opinion',e:'✍️',src:'Sam Altman · blog.samaltman.com',url:'https://blog.samaltman.com/2279512',time:{zh:'4月11日',en:'Apr 11'},v:'84K',ttl:{zh:'Sam Altman 亲笔博文：我相信什么，以及关于这个行业的一些想法',en:'Sam Altman\'s personal blog post: What I believe, and some thoughts about this industry'},desc:{zh:'Sam Altman 在家遭汽油弹袭击后，于凌晨亲自在 blog.samaltman.com 写下这篇文章，写下他对 AI 民主化、权力分散和民主机制的核心信念。',en:'Written by Sam Altman himself at 3am after a Molotov cocktail was thrown at his home, laying out his core beliefs on AI democratization and democratic oversight.'},body:{zh:sa_zh,en:sa_en}},
+    {id:2,cat:'opinion',e:'📜',src:'Dario Amodei · darioamodei.com',url:'https://www.darioamodei.com/essay/the-adolescence-of-technology',time:{zh:'1月26日',en:'Jan 26'},v:'62K',ttl:{zh:'Dario Amodei 亲笔：《技术的青春期》——直面强大 AI 对人类的风险',en:'Dario Amodei\'s essay: "The Adolescence of Technology" — Confronting the Risks of Powerful AI'},desc:{zh:'Dario Amodei 亲自在 darioamodei.com 发表的约2万字论文，在 X 上亲自发推分享（5.8M 浏览）。警告我们在2026年比2023年更接近真实的危险。',en:'A ~20,000-word essay Dario Amodei wrote and published himself on darioamodei.com, personally shared on X (5.8M views). Warning that we are closer to real danger in 2026 than in 2023.'},body:{zh:da1_zh,en:da1_en}},
+    {id:3,cat:'opinion',e:'📖',src:'Dario Amodei · darioamodei.com',url:'https://www.darioamodei.com/essay/machines-of-loving-grace',time:{zh:'2024年10月',en:'Oct 2024'},v:'41K',ttl:{zh:'Dario Amodei 亲笔：《爱的机器》——如果我们做对了，强大的 AI 能实现什么',en:'Dario Amodei\'s essay: "Machines of Loving Grace" — What powerful AI could achieve if we get it right'},desc:{zh:'Dario Amodei 亲自在个人网站发表的首篇重磅长文，聚焦 AI 的上行潜力：加速生物医学、消除贫困、推动科学发现。',en:'Dario Amodei\'s first major personal essay on darioamodei.com, focusing on the upside potential of powerful AI: accelerating biomedicine, eliminating poverty, and driving scientific discovery.'},body:{zh:da2_zh,en:da2_en}},
+    {id:4,cat:'opinion',e:'🎤',src:'Yann LeCun · Brown University',url:'https://www.brown.edu/news/2026-04-01/yann-lecun-artificial-intelligence-pioneer',time:{zh:'4月1日',en:'Apr 1'},v:'51K',ttl:{zh:'Yann LeCun 布朗大学亲口演讲：「AI 很烂」——LLM 是死胡同，世界模型才是出路',en:'Yann LeCun speaks at Brown: "AI sucks" — LLMs are a dead end, World Models are the only way forward'},desc:{zh:'这是 Yann LeCun 本人在布朗大学公开演讲中亲口说出的话，有完整文字实录。不是采访记者转述——是他站在台上对着满场观众亲口讲出的每一句话。',en:'These are Yann LeCun\'s own words, spoken by him in person at Brown University, with full transcript. Not a journalist\'s paraphrase — his exact words delivered from the stage.'},body:{zh:yl_zh,en:yl_en}},
+    {id:5,cat:'opinion',e:'📝',src:'Demis Hassabis · deepmind.google',url:'https://deepmind.google/blog/10-years-of-alphago/',time:{zh:'3月12日',en:'Mar 12'},v:'38K',ttl:{zh:'Demis Hassabis 亲笔：AlphaGo 十周年——Move 37 如何改变了一切',en:'Demis Hassabis writes: 10 years of AlphaGo — how Move 37 changed everything'},desc:{zh:'Demis Hassabis 亲自署名发表于 Google DeepMind 官方博客的文章，回顾 AlphaGo 十周年，阐述这一突破如何持续影响他们走向 AGI 的路径。',en:'An article personally authored and signed by Demis Hassabis on the Google DeepMind blog, marking the 10th anniversary of AlphaGo.'},body:{zh:dh_zh,en:dh_en}},
+    {id:6,cat:'opinion',e:'🎙️',src:'Sam Altman · World 发布活动',url:'https://techcrunch.com/2026/04/17/sam-altmans-project-world-looks-to-scale-its-human-verification-empire-first-stop-tinder/',time:{zh:'4月17日',en:'Apr 17'},v:'29K',ttl:{zh:'Sam Altman 现场发言：「世界正在逼近非常强大的 AI」',en:'Sam Altman speaks live: "The world is getting close to very powerful AI"'},desc:{zh:'Sam Altman 本人出现在旧金山 The Midway 举办的 World 发布活动现场并亲口发言，宣布 World ID 定位为「全栈人类证明」基础设施。',en:'Sam Altman appeared in person at the World launch event in San Francisco, announcing World ID as "full-stack proof of human" infrastructure.'},body:{zh:sa2_zh,en:sa2_en}},
+    {id:7,cat:'opinion',e:'🏆',src:'Demis Hassabis · 诺贝尔奖委员会',url:'https://deepmind.google/blog/demis-hassabis-john-jumper-awarded-nobel-prize-in-chemistry/',time:{zh:'2024年10月',en:'Oct 2024'},v:'55K',ttl:{zh:'Demis Hassabis 诺贝尔奖获奖声明：AlphaFold 是 AI 加速科学发现的第一个证明',en:'Demis Hassabis Nobel Prize statement: AlphaFold is the first proof point of AI\'s potential to accelerate scientific discovery'},desc:{zh:'Demis Hassabis 获得 2024 年诺贝尔化学奖后亲自发表的声明原文，这是他本人获得人类最高科学荣誉后写下的话。',en:'The verbatim statement Demis Hassabis personally released upon receiving the 2024 Nobel Prize in Chemistry.'},body:{zh:dh2_zh,en:dh2_en}},
+    {id:8,cat:'opinion',e:'🧠',src:'Yann LeCun · Brown Daily Herald',url:'https://www.browndailyherald.com/article/2026/04/ai-pioneer-yann-lecun-discusses-new-frontiers-in-the-field-at-brown-lecture',time:{zh:'4月1日',en:'Apr 1'},v:'33K',ttl:{zh:'Yann LeCun 亲口：「机器最终肯定会超越人类」——但比我们想象的难得多',en:'Yann LeCun in person: "Machines will eventually surpass humans" — but far harder than we think'},desc:{zh:'Brown Daily Herald 对 Yann LeCun 布朗大学演讲问答环节的完整实录，包含他亲口说出的关于世界模型、LLM 局限性和 AGI 时间线的完整表述。',en:'The Brown Daily Herald\'s complete transcript coverage of Yann LeCun\'s Brown University lecture Q&A, covering world models, LLM limitations, and AGI timelines.'},body:{zh:yl2_zh,en:yl2_en}}
+  ];
+}
+
+var news=makeNews();
+
+function T(o){return(typeof o==='object'&&o!==null)?o[lang]:o;}
+
+function handleSubscribe(){
+  var input=document.getElementById('subEmail');
+  var btn=document.getElementById('subBtn');
+  var email=input.value.trim();
+  var re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var c=copy[lang];
+  if(!re.test(email)){
+    input.style.borderColor='#c0392b';
+    input.focus();
+    return;
+  }
+  input.style.borderColor='#1a1a1a';
+  btn.textContent=c.subDone;
+  btn.className='sub-btn done';
+  btn.style.background='#27ae60';
+  input.value='';
+  var toast=document.getElementById('subToast');
+  toast.textContent=c.subToastOk;
+  toast.classList.add('show');
+  setTimeout(function(){toast.classList.remove('show');},3500);
+}
+
+function renderAll(){
+  var c=copy[lang];
+  document.getElementById('topbar-text').textContent=c.topbar;
+  document.getElementById('masthead-date').textContent=c.date;
+  document.getElementById('masthead-sub').textContent=c.sub;
+  document.getElementById('logo-mid').textContent=c.logoMid;
+  document.getElementById('masthead-tagline').textContent=c.tagline;
+  document.getElementById('tab-news').textContent=c.tabNews;
+  document.getElementById('sub-label').innerHTML=c.subLabel;
+  document.getElementById('subEmail').placeholder=c.subPlaceholder;
+  document.getElementById('subBtn').textContent=c.subBtn;
+  document.getElementById('subBtn').className='sub-btn';
+  document.getElementById('subBtn').style.background='#c0392b';
+  document.getElementById('subBtn').disabled=false;
+  document.getElementById('sub-tip').textContent=c.subTip;
+  document.getElementById('bh-label').textContent=c.bhLabel;
+  document.getElementById('bh-title').textContent=c.bhTitle;
+  document.getElementById('bh-sub').textContent=c.bhSub;
+  document.getElementById('more-divider').textContent=c.moreDivider;
+  document.getElementById('sb-builder-title').textContent=c.sbBuilder;
+  renderBuilders();renderSbBuilders();renderLead();renderGrid();
+}
+
+function renderBuilders(){
+  document.getElementById('buildersGrid').innerHTML=builders.map(function(b){
+    var sts=b.stats.map(function(s){return '<div><div class="bstat-n">'+s.n+'</div><div class="bstat-l">'+T(s.l)+'</div></div>';}).join('');
+    return '<div class="builder-card"><div class="builder-avatar" style="background:'+b.color+'">'+b.initials+'</div><div class="builder-name">'+b.name+'</div><div class="builder-role">'+T(b.role)+'</div><div class="builder-bio">'+T(b.bio)+'</div><div class="builder-stat">'+sts+'</div></div>';
+  }).join('');
+}
+function renderSbBuilders(){
+  document.getElementById('sbBuilders').innerHTML=builders.map(function(b){
+    return '<div class="sb-builder" onclick="showPage(\'builder\',document.getElementById(\'tab-builder\'))"><div class="sb-av" style="background:'+b.color+'">'+b.initials+'</div><div><div class="sb-name">'+b.name+'</div><div class="sb-role-sm">'+T(b.role)+'</div></div></div>';
+  }).join('');
+}
+function renderLead(){
+  var n=news[0],c=copy[lang];
+  document.getElementById('leadStory').innerHTML='<div><div class="lead-label">'+c.cats[n.cat]+' · '+n.src+'</div><div class="lead-title">'+T(n.ttl)+'</div><div class="lead-desc">'+T(n.desc)+'</div><div class="lead-meta"><span class="lead-source">'+n.src+'</span><span>'+T(n.time)+'</span><span>👁 '+n.v+'</span></div><span class="read-btn" onclick="openModal('+n.id+')">'+c.readBtn+'</span></div><div class="lead-img">'+n.e+'</div>';
+}
+function renderGrid(){
+  var c=copy[lang];
+  document.getElementById('articleGrid').innerHTML=news.slice(1).map(function(n){
+    return '<div class="art" onclick="openModal('+n.id+')"><div class="art-label" style="color:#c0392b">'+c.cats[n.cat]+'</div><div class="art-title">'+T(n.ttl)+'</div><div class="art-desc">'+T(n.desc)+'</div><div class="art-meta"><span class="art-source">'+n.src+'</span><span>'+T(n.time)+'</span><span>👁 '+n.v+'</span></div></div>';
+  }).join('');
+}
+function setLang(l,btn){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  renderAll();
+}
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+function openModal(id){
+  var n=news.find(function(x){return x.id===id;});
+  if(!n) return;
+  var c=copy[lang];
+  document.getElementById('modalBody').innerHTML='<div class="modal-label">'+c.cats[n.cat]+'</div><div class="modal-title">'+T(n.ttl)+'</div><div class="modal-meta"><a href="'+n.url+'" target="_blank" rel="noopener" style="font-weight:700;color:#c0392b;text-decoration:none;border-bottom:1px solid #c0392b">'+n.src+'</a><span>'+T(n.time)+'</span><span>👁 '+n.v+'</span></div><div class="modal-content">'+T(n.body)+'</div>';
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('overlay')&&!e.target.classList.contains('modal-x'))return;
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// Sender universal script
+(function(s,e,n,d,er){s['Sender']=er;s[er]=s[er]||function(){(s[er].q=s[er].q||[]).push(arguments)},s[er].l=1*new Date();s[er].on=function(event,callback){s[er].listeners=s[er].listeners||{};(s[er].listeners[event]=s[er].listeners[event]||[]).push(callback);};var a=e.createElement(n),m=e.getElementsByTagName(n)[0];a.async=1;a.src=d;m.parentNode.insertBefore(a,m)})(window,document,'script','https://cdn.sender.net/accounts_resources/universal.js','sender');
+sender('947640ceb10342');
+
+renderAll();
+</script>
+</body>
+</html>
